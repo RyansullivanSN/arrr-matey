@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4fc1f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arrr Matey!">
+<title>Arrr Matey!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body data-screen="title">
+
+<!-- Shared shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe680"/>
+      <stop offset=".55" stop-color="#ffc83a"/>
+      <stop offset="1" stop-color="#f0a000"/>
+    </linearGradient>
+    <symbol id="ship" viewBox="0 0 220 200">
+      <rect x="106" y="10" width="7" height="142" rx="3" fill="#6b3f1a"/>
+      <path d="M113 12 h36 l-7 9 7 9 h-36z" fill="#2b2b2b"/>
+      <circle cx="127" cy="21" r="4.2" fill="#fff"/>
+      <path d="M56 40 Q110 29 164 40 Q157 70 164 99 Q110 89 56 99 Q63 70 56 40Z" fill="#fff8ea" stroke="#e2cda4" stroke-width="3"/>
+      <path d="M73 106 Q110 98 147 106 Q141 123 147 140 Q110 134 73 140 Q79 123 73 106Z" fill="#fff8ea" stroke="#e2cda4" stroke-width="3"/>
+      <text x="110" y="82" text-anchor="middle" font-family="Fredoka, ui-rounded, sans-serif" font-weight="700" font-size="38" fill="#ef3e4a">R</text>
+      <path d="M14 142 H206 L186 180 Q110 195 34 180 Z" fill="#9b6431"/>
+      <path d="M22 156 H198" stroke="#7a4a20" stroke-width="6"/>
+      <path d="M14 142 H206" stroke="#5a3314" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="70" cy="168" r="5.5" fill="#3a2010"/>
+      <circle cx="110" cy="170" r="5.5" fill="#3a2010"/>
+      <circle cx="150" cy="168" r="5.5" fill="#3a2010"/>
+      <path d="M201 142 L216 128" stroke="#5a3314" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/>
+    </symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/>
+      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24">
+      <path d="M6 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Sky and sea behind everything -->
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="sea">
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+    <div class="wave w3"></div>
+  </div>
+</div>
+
+<main id="app">
+
+  <!-- ============ Title ============ -->
+  <section class="screen screen-title" id="screen-title">
+    <div class="title-top">
+      <span class="chip rank-chip"></span>
+      <button class="icon-btn sound-toggle" type="button" aria-label="Turn sound off">
+        <svg class="on"><use href="#i-speaker"/></svg><svg class="off"><use href="#i-muted"/></svg>
+      </button>
+    </div>
+    <div class="title-main">
+      <h1 class="logo"><span class="l1">Arrr</span><span class="l2">Matey!</span></h1>
+      <p class="tagline">Practice your <b>R</b> sounds like a real pirate!</p>
+    </div>
+    <div class="title-ship" aria-hidden="true">
+      <svg class="ship"><use href="#ship"/></svg>
+      <span class="ship-rory">🦜</span>
+    </div>
+    <div class="title-bottom">
+      <button class="btn btn-primary btn-xl" id="btn-sail" type="button">Set Sail!</button>
+      <span class="chip star-chip"><svg class="chip-star"><use href="#star"/></svg><span class="star-count">0</span></span>
+      <p class="compat-note" id="compat-note" hidden>Rory can't listen in this browser. On an iPad or iPhone, use Safari. On a computer or Android tablet, use Chrome.</p>
+    </div>
+  </section>
+
+  <!-- ============ Map ============ -->
+  <section class="screen screen-map" id="screen-map" hidden>
+    <header class="topbar map-topbar">
+      <button class="icon-btn" id="map-home" type="button" aria-label="Home"><svg><use href="#i-home"/></svg></button>
+      <h2 class="topbar-title">Pick an island!</h2>
+      <span class="chip star-chip"><svg class="chip-star"><use href="#star"/></svg><span class="star-count">0</span></span>
+    </header>
+    <div class="map-scroll" id="map-scroll">
+      <div class="island-list" id="island-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ Play ============ -->
+  <section class="screen screen-play" id="screen-play" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="play-back" type="button" aria-label="Back to the map"><svg><use href="#i-back"/></svg></button>
+      <div class="voyage-progress" id="voyage-progress" aria-label="Voyage progress"></div>
+      <span class="chip star-chip" id="play-stars"><svg class="chip-star"><use href="#star"/></svg><span class="star-count">0</span></span>
+    </header>
+
+    <div class="rory-row">
+      <div class="rory" id="rory" aria-hidden="true">🦜</div>
+      <div class="bubble" id="bubble" role="status" aria-live="polite">Ahoy!</div>
+    </div>
+
+    <div class="stage">
+      <div class="card" id="card">
+        <div class="card-emoji" id="card-emoji" aria-hidden="true"></div>
+        <div class="card-word" id="card-word"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="round-btn hear-btn" id="btn-hear" type="button">
+        <span class="disc"><svg><use href="#i-speaker"/></svg></span>
+        <span>Hear it</span>
+      </button>
+      <div class="mic-wrap">
+        <button class="mic-btn" id="btn-mic" type="button" data-state="idle" aria-label="Start talking">
+          <svg class="mic-icon"><use href="#i-mic"/></svg>
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="mic-label" id="mic-label">Tap and say it!</div>
+        <div class="mic-heard" id="mic-heard" aria-live="polite"></div>
+      </div>
+      <button class="round-btn skip-btn" id="btn-skip" type="button">
+        <span class="disc"><svg><use href="#i-skip"/></svg></span>
+        <span>Skip</span>
+      </button>
+    </div>
+
+    <div class="sheet" id="sheet" data-kind="great" aria-hidden="true">
+      <div class="sheet-top">
+        <div class="sheet-stars" id="sheet-stars">
+          <svg class="star"><use href="#star"/></svg>
+          <svg class="star"><use href="#star"/></svg>
+          <svg class="star"><use href="#star"/></svg>
+        </div>
+        <div class="sheet-text">
+          <div class="sheet-title" id="sheet-title"></div>
+          <div class="sheet-heard" id="sheet-heard"></div>
+        </div>
+      </div>
+      <div class="sheet-tip"><span class="sheet-rory" aria-hidden="true">🦜</span><span id="sheet-tip"></span></div>
+      <div class="sheet-actions">
+        <button class="btn btn-secondary" id="sheet-hear" type="button"><svg class="btn-icon"><use href="#i-speaker"/></svg>Hear it</button>
+        <button class="btn btn-secondary" id="sheet-again" type="button">Try again</button>
+        <button class="btn btn-primary" id="sheet-next" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Voyage done ============ -->
+  <section class="screen screen-done" id="screen-done" hidden>
+    <div class="done-card">
+      <div class="chest" id="chest" aria-hidden="true">
+        <svg viewBox="0 0 200 170">
+          <circle class="chest-glow" cx="100" cy="78" r="76" fill="#fff3a8"/>
+          <g class="chest-coins">
+            <ellipse cx="66" cy="86" rx="17" ry="7" fill="#ffc83a" stroke="#e89b00" stroke-width="2.5"/>
+            <ellipse cx="100" cy="80" rx="17" ry="7" fill="#ffd75e" stroke="#e89b00" stroke-width="2.5"/>
+            <ellipse cx="134" cy="86" rx="17" ry="7" fill="#ffc83a" stroke="#e89b00" stroke-width="2.5"/>
+            <ellipse cx="84" cy="72" rx="15" ry="6" fill="#ffe27a" stroke="#e89b00" stroke-width="2.5"/>
+            <ellipse cx="118" cy="72" rx="15" ry="6" fill="#ffd75e" stroke="#e89b00" stroke-width="2.5"/>
+          </g>
+          <rect x="20" y="84" width="160" height="74" rx="10" fill="#9b6431"/>
+          <rect x="20" y="84" width="160" height="12" fill="#7a4a20"/>
+          <rect x="44" y="84" width="14" height="74" fill="#ffc83a"/>
+          <rect x="142" y="84" width="14" height="74" fill="#ffc83a"/>
+          <rect x="84" y="100" width="32" height="32" rx="6" fill="#ffd75e" stroke="#e89b00" stroke-width="3"/>
+          <circle cx="100" cy="112" r="4.5" fill="#5a3314"/>
+          <rect x="98" y="114" width="4" height="10" rx="2" fill="#5a3314"/>
+          <g class="chest-lid">
+            <path d="M20 88 V64 Q20 30 100 30 Q180 30 180 64 V88 Z" fill="#b07a3f"/>
+            <path d="M44 88 V41 Q50 38 58 37 V88 Z" fill="#ffc83a"/>
+            <path d="M156 88 V41 Q150 38 142 37 V88 Z" fill="#ffc83a"/>
+            <path d="M20 82 H180" stroke="#7a4a20" stroke-width="7"/>
+          </g>
+        </svg>
+      </div>
+      <h2 class="done-title" id="done-title">Voyage complete!</h2>
+      <div class="done-new" id="done-new"><svg><use href="#star"/></svg><span>+<b id="done-new-count">0</b> <span id="done-new-label">new stars</span></span></div>
+      <div class="done-stars" id="done-stars"></div>
+      <div class="done-unlock" id="done-unlock" hidden></div>
+      <div class="done-rank" id="done-rank"></div>
+      <div class="done-practice" id="done-practice"></div>
+      <div class="done-actions">
+        <button class="btn btn-secondary" id="done-map" type="button">Map</button>
+        <button class="btn btn-primary" id="done-again" type="button">Sail again!</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/words.js?v=6"></script>
+<script src="js/scoring.js?v=6"></script>
+<script src="js/audio.js?v=6"></script>
+<script src="js/listener.js?v=6"></script>
+<script src="js/game.js?v=6"></script>
+</body>
+</html>
