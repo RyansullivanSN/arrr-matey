@@ -7,12 +7,42 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Arrr Matey!">
 <title>Arrr Matey!</title>
+<!-- The Fredoka font loads in the background, so a slow font server never holds up the page.
+     Until it arrives, the device's own rounded font is used. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css?v=7">
+<style>
+  /* Loading screen: shows the moment the page opens, and goes away once the game is ready. */
+  #splash {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: linear-gradient(#4fc1f2 0%, #a8e6ff 62%, #2fb2e6 62%, #0d5f94 100%);
+    font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; color: #fff;
+    transition: opacity .35s;
+  }
+  #splash.gone { opacity: 0; pointer-events: none; }
+  #splash .s-ship { font-size: 84px; animation: s-bob 1.4s ease-in-out infinite; }
+  #splash .s-title { font-size: 44px; font-weight: 800; color: #ffd23f; text-shadow: 0 3px 0 #7a3d00, 0 -2px 0 #7a3d00, 2px 0 0 #7a3d00, -2px 0 0 #7a3d00; }
+  #splash .s-msg { font-size: 20px; font-weight: 700; text-shadow: 0 2px 0 rgba(0, 50, 90, .35); }
+  @keyframes s-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+</style>
 </head>
 <body data-screen="title">
+
+<div id="splash" role="status" aria-live="polite">
+  <div class="s-ship" aria-hidden="true">⛵</div>
+  <div class="s-title">Arrr Matey!</div>
+  <div class="s-msg" id="splash-msg">Hoisting the sails…</div>
+</div>
+<script>
+  // If the game hasn't started after a while, say so instead of looking stuck.
+  setTimeout(function () {
+    var m = document.getElementById('splash-msg');
+    if (m && document.getElementById('splash')) m.textContent = 'Still loading… check the internet connection.';
+  }, 8000);
+</script>
 
 <!-- Shared shapes -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -217,10 +247,10 @@
 
 </main>
 
-<script src="js/words.js?v=6"></script>
-<script src="js/scoring.js?v=6"></script>
-<script src="js/audio.js?v=6"></script>
-<script src="js/listener.js?v=6"></script>
-<script src="js/game.js?v=6"></script>
+<script src="js/words.js?v=7"></script>
+<script src="js/scoring.js?v=7"></script>
+<script src="js/audio.js?v=7"></script>
+<script src="js/listener.js?v=7"></script>
+<script src="js/game.js?v=7"></script>
 </body>
 </html>

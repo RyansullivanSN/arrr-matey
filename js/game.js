@@ -699,6 +699,13 @@
   save();
   renderChips();
 
+  // Game is ready: fade out the loading screen.
+  const splash = document.getElementById('splash');
+  if (splash) {
+    splash.classList.add('gone');
+    setTimeout(() => splash.remove(), 400);
+  }
+
   // For checking the game in a browser without a microphone.
   window.__arrr = {
     grade: (text) => handleResult(Scoring.grade(current(), text ? { finals: [{ t: text, c: 0.9 }], interims: [] } : { finals: [], interims: [] })),
