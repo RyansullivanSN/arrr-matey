@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrr Matey! speed test</title>
+<style>
+  body { font: 17px/1.4 -apple-system, system-ui, sans-serif; margin: 20px; background: #eaf7ff; color: #123; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; background: #fff; }
+  td { padding: 7px 8px; border-bottom: 1px solid #dde; vertical-align: top; }
+  td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .slow td:last-child { color: #c00; font-weight: 700; }
+  #status { font-weight: 600; }
+  pre { white-space: pre-wrap; font-size: 13px; background: #fff; padding: 10px; }
+</style>
+</head>
+<body>
+<h1>Speed test</h1>
+<div id="status">If you can read this, this page itself showed up. Testing…</div>
+<table id="t"></table>
+<p>When it says "Done", take a screenshot and send it over.</p>
+<pre id="raw"></pre>
+<script>
+(function () {
+  var t = document.getElementById('t');
+  var raw = [];
+  function row(name, ms, note) {
+    var tr = document.createElement('tr');
+    if (ms >= 1000) tr.className = 'slow';
+    tr.innerHTML = '<td>' + name + (note ? '<br><small>' + note + '</small>' : '') + '</td><td>' + (ms == null ? '—' : (ms >= 1000 ? (ms / 1000).toFixed(1) + ' s' : Math.round(ms) + ' ms')) + '</td>';
+    t.appendChild(tr);
+    raw.push(name + ': ' + (ms == null ? '-' : Math.round(ms)) + (note ? ' (' + note + ')' : ''));
+  }
+
+  // How long this page took to reach the phone
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav) {
+    row('Finding the site (DNS)', nav.domainLookupEnd - nav.domainLookupStart);
+    row('Connecting', nav.connectEnd - nav.connectStart);
+    row('Waiting for the page', nav.responseStart - nav.requestStart);
+    row('This page, until it showed up', performance.now());
+  }
+
+  function time(name, url, opts) {
+    var t0 = performance.now();
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    return fetch(url, Object.assign({ cache: 'no-store', signal: ctl && ctl.signal }, opts || {}))
+      .then(function (r) { return r.text().then(function () { return r.status; }); })
+      .then(function (status) { clearTimeout(timer); row(name, performance.now() - t0, status === 200 || status === 0 ? '' : 'status ' + status); })
+      .catch(function (e) { clearTimeout(timer); row(name, performance.now() - t0, 'failed: ' + (e && e.name)); });
+  }
+
+  // Then open the real game in a hidden frame and see how long it takes to show something
+  function frame() {
+    return new Promise(function (resolve) {
+      var t0 = performance.now();
+      var f = document.createElement('iframe');
+      f.style.cssText = 'width:390px;height:600px;position:absolute;left:-9999px';
+      f.src = 'index.html?t=' + Date.now();
+      var done = false;
+      function finish(note) {
+        if (done) return; done = true;
+        var paint = null;
+        try {
+          var p = f.contentWindow.performance.getEntriesByType('paint').filter(function (e) { return e.name === 'first-contentful-paint'; })[0];
+          if (p) paint = p.startTime;
+        } catch (e) {}
+        row('Game: first thing on screen', paint, paint == null ? 'not reported' : '');
+        row('Game: fully loaded', performance.now() - t0, note);
+        resolve();
+      }
+      f.onload = function () { finish(''); };
+      setTimeout(function () { finish('still loading after 30 s'); }, 30000);
+      document.body.appendChild(f);
+    });
+  }
+
+  var chain = Promise.resolve();
+  [
+    ['Game page', 'index.html'],
+    ['Game styles', 'css/style.css?v=7'],
+    ['Game code', 'js/game.js?v=7'],
+    ['Word list', 'js/words.js?v=7'],
+    ['Google font list', 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap', { mode: 'cors' }],
+  ].forEach(function (a) { chain = chain.then(function () { return time(a[0], a[1] + (a[1].indexOf('?') === -1 ? '?' : '&') + 'nc=' + Date.now(), a[2]); }); });
+  chain = chain.then(frame).then(function () {
+    document.getElementById('status').textContent = 'Done!';
+    raw.push(navigator.userAgent);
+    document.getElementById('raw').textContent = raw.join('\n');
+  });
+})();
+</script>
+</body>
+</html>
