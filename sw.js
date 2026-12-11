@@ -1,17 +1,17 @@
 // Keeps a copy of the game on the device so it opens instantly, even offline.
 // Bump VERSION whenever the ?v= tags in index.html change.
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = 'arrr-' + VERSION;
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'css/style.css?v=9',
-  'js/words.js?v=9',
-  'js/scoring.js?v=9',
-  'js/audio.js?v=9',
-  'js/listener.js?v=9',
-  'js/game.js?v=9',
+  'css/style.css?v=10',
+  'js/words.js?v=10',
+  'js/scoring.js?v=10',
+  'js/audio.js?v=10',
+  'js/listener.js?v=10',
+  'js/game.js?v=10',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon-512.png'
@@ -36,20 +36,24 @@ self.addEventListener('fetch', e => {
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !isFont) return;
 
-  // Pages: show the saved copy at once, and fetch a fresh one for next time.
-  // Everything else (versioned files, fonts): saved copy first, network if missing.
+  // The page and app info: always try for the newest copy, and use the saved one
+  // only if the internet is missing or slower than 4 seconds.
+  // Versioned files and fonts: saved copy first, network if missing.
   const isPage = req.mode === 'navigate';
+  const latestFirst = isPage || url.pathname.endsWith('.webmanifest');
   e.respondWith(caches.open(CACHE).then(async cache => {
     const key = isPage ? 'index.html' : req;
-    const saved = await cache.match(key, { ignoreSearch: isPage });
     const fresh = fetch(req).then(res => {
       if (res && !res.redirected && (res.ok || res.type === 'opaque')) cache.put(key, res.clone());
       return res;
     });
-    if (saved) {
-      if (isPage) e.waitUntil(fresh.catch(() => {}));
-      return saved;
+    if (latestFirst) {
+      const late = new Promise(r => setTimeout(r, 4000)).then(() => cache.match(key, { ignoreSearch: true }));
+      const backup = () => cache.match(key, { ignoreSearch: true });
+      return Promise.race([fresh.catch(backup), late.then(saved => saved || fresh)])
+        .then(res => res || fresh);
     }
-    return fresh;
+    const saved = await cache.match(key);
+    return saved || fresh;
   }));
 });
