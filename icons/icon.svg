@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb8ef"/>
+      <stop offset="1" stop-color="#bdeeff"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fb2e6"/>
+      <stop offset="1" stop-color="#0d5f94"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".4" cy=".38" r=".6">
+      <stop offset="0" stop-color="#fffbd6"/>
+      <stop offset=".5" stop-color="#ffe066"/>
+      <stop offset="1" stop-color="#ffbe2e"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="400" cy="104" r="58" fill="url(#sun)"/>
+  <!-- ship -->
+  <g transform="translate(96 92) scale(1.45)">
+    <rect x="106" y="10" width="7" height="142" rx="3" fill="#6b3f1a"/>
+    <path d="M113 12 h36 l-7 9 7 9 h-36z" fill="#2b2b2b"/>
+    <circle cx="127" cy="21" r="4.2" fill="#fff"/>
+    <path d="M56 40 Q110 29 164 40 Q157 70 164 99 Q110 89 56 99 Q63 70 56 40Z" fill="#fff8ea" stroke="#e2cda4" stroke-width="3"/>
+    <path d="M73 106 Q110 98 147 106 Q141 123 147 140 Q110 134 73 140 Q79 123 73 106Z" fill="#fff8ea" stroke="#e2cda4" stroke-width="3"/>
+    <path d="M97 51 h18 q16 0 16 14 q0 10 -9 13 l11 18 h-15 l-9 -16 h-0 v16 h-12z M109 61 v10 h5 q5 0 5 -5 q0 -5 -5 -5z" fill="#ef3e4a"/>
+    <path d="M14 142 H206 L186 180 Q110 195 34 180 Z" fill="#9b6431"/>
+    <path d="M22 156 H198" stroke="#7a4a20" stroke-width="6"/>
+    <path d="M14 142 H206" stroke="#5a3314" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="70" cy="168" r="5.5" fill="#3a2010"/>
+    <circle cx="110" cy="170" r="5.5" fill="#3a2010"/>
+    <circle cx="150" cy="168" r="5.5" fill="#3a2010"/>
+  </g>
+  <!-- sea -->
+  <path d="M0 362 C64 338 128 338 192 362 S320 386 384 362 S480 340 512 352 V512 H0Z" fill="url(#sea)"/>
+  <path d="M30 420 C70 404 110 404 150 420 M300 448 C340 432 380 432 420 448" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -7,12 +7,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Arrr Matey!">
 <title>Arrr Matey!</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- The Fredoka font loads in the background, so a slow font server never holds up the page.
      Until it arrives, the device's own rounded font is used. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 <style>
   /* Loading screen: shows the moment the page opens, and goes away once the game is ready. */
   #splash {
@@ -247,10 +249,15 @@
 
 </main>
 
-<script src="js/words.js?v=7"></script>
-<script src="js/scoring.js?v=7"></script>
-<script src="js/audio.js?v=7"></script>
-<script src="js/listener.js?v=7"></script>
-<script src="js/game.js?v=7"></script>
+<script src="js/words.js?v=8"></script>
+<script src="js/scoring.js?v=8"></script>
+<script src="js/audio.js?v=8"></script>
+<script src="js/listener.js?v=8"></script>
+<script src="js/game.js?v=8"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
 </body>
 </html>
