@@ -3,7 +3,7 @@
   "short_name": "Arrr Matey!",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#4fc1f2",
   "theme_color": "#4fc1f2",
   "icons": [

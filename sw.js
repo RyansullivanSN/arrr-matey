@@ -1,17 +1,17 @@
 // Keeps a copy of the game on the device so it opens instantly, even offline.
 // Bump VERSION whenever the ?v= tags in index.html change.
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = 'arrr-' + VERSION;
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'css/style.css?v=8',
-  'js/words.js?v=8',
-  'js/scoring.js?v=8',
-  'js/audio.js?v=8',
-  'js/listener.js?v=8',
-  'js/game.js?v=8',
+  'css/style.css?v=9',
+  'js/words.js?v=9',
+  'js/scoring.js?v=9',
+  'js/audio.js?v=9',
+  'js/listener.js?v=9',
+  'js/game.js?v=9',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon-512.png'

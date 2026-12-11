@@ -73,6 +73,11 @@
     'start-failed': ['Oops!', 'Something got stuck. Tap the red button to try again.'],
     'unsupported': ["This browser can't listen", 'On an iPad or iPhone, use Safari. On a computer or Android tablet, use Chrome.'],
   };
+  // iPhones and iPads can't listen inside a Home Screen web app, only in Safari itself.
+  if (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+    HELP['service-not-allowed'] = HELP['not-allowed'] =
+      ["Rory can't listen here", 'Open the game in Safari instead. Then add it to the Home Screen again with “Open as Web App” turned off.'];
+  }
 
   // ---------- Saved progress ----------
   const store = (() => {
